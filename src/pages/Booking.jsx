@@ -2,85 +2,83 @@ import { useNavigate } from "react-router-dom";
 import { useLocation } from "react-router-dom";
 import { useState } from "react";
 import axios from "axios";
-import { toast } from "react-toastify"
+import { toast } from "react-toastify";
 import { FaUser, FaEnvelope, FaPhone } from "react-icons/fa";
 
 function Booking() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const hotel = location.state.hotel;
 
-     const navigate = useNavigate();
-     const location = useLocation();
-     const hotel = location.state.hotel;
-    
-     const [paymentMethod, setPaymentMethod] = useState("UPI");
-     const [fullName, setFullName] = useState("");
-     const [email, setEmail] = useState("");
-     const [mobile, setMobile] = useState("");
-     const [checkIn, setCheckIn] = useState("");
-     const [checkOut, setCheckOut] = useState("");
-     const [guests, setGuests] = useState(1);
+  const [paymentMethod, setPaymentMethod] = useState("UPI");
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [mobile, setMobile] = useState("");
+  const [checkIn, setCheckIn] = useState("");
+  const [checkOut, setCheckOut] = useState("");
+  const [guests, setGuests] = useState(1);
 
-     const handleBooking = async () => {
-       const token = localStorage.getItem("token");
+  const handleBooking = async () => {
+    const token = localStorage.getItem("token");
 
-      //  // Step 1
-      //  const order = await axios.post(
-      //    "http://localhost:3000/api/payments/create-order",
-      //    {
-      //      amount: hotel.price,
-      //    },
-      //  );
+    //  // Step 1
+    //  const order = await axios.post(
+    //    "http://localhost:3000/api/payments/create-order",
+    //    {
+    //      amount: hotel.price,
+    //    },
+    //  );
 
-       // Step 2
-      //  const options = {
-      //    key: "rzp_test_xxxxx",
+    // Step 2
+    //  const options = {
+    //    key: "rzp_test_xxxxx",
 
-      //    amount: order.data.amount,
+    //    amount: order.data.amount,
 
-      //    currency: "INR",
+    //    currency: "INR",
 
-      //    name: "QuikStay",
+    //    name: "QuikStay",
 
-      //    description: "Hotel Booking",
+    //    description: "Hotel Booking",
 
-      //    order_id: order.data.id,
+    //    order_id: order.data.id,
 
-         
-           // Step 3
-         const response = await axios.post(
-           "https://quickstay-backend-1.onrender.com/api/bookings",
-           {
-             hotelName: hotel.name,
+    // Step 3
+    const response = await axios.post(
+      "https://quickstay-backend-1.onrender.com/api/bookings",
+      {
+        hotelName: hotel.name,
 
-             fullName,
-             email,
-             mobile,
-             checkIn,
-             checkOut,
-             guests,
+        fullName,
+        email,
+        mobile,
+        checkIn,
+        checkOut,
+        guests,
 
-             roomType: "Deluxe",
+        roomType: "Deluxe",
 
-             amount: hotel.price,
+        amount: hotel.price,
 
-             paymentMethod,
-           },
-           {
-             headers: {
-               Authorization: `Bearer ${token}`,
-             },
-           },
-         );
+        paymentMethod,
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    );
 
-           toast.success("Booking Successful!");
+    toast.success("Booking Successful!");
 
-           navigate("/success");
-         };
-      //  };
+    navigate("/success");
+  };
+  //  };
 
-      //  const razor = new window.Razorpay(options);
+  //  const razor = new window.Razorpay(options);
 
-      //  razor.open();
-    //  };
+  //  razor.open();
+  //  };
   return (
     <div className="container mt-5">
       <div className=" row ">
@@ -114,7 +112,7 @@ function Booking() {
               value={mobile}
               onChange={(e) => setMobile(e.target.value)}
             />
-            
+
             <lable>Check-In</lable>
             <input
               className="form-control mb-3"
@@ -122,8 +120,7 @@ function Booking() {
               value={checkIn}
               onChange={(e) => setCheckIn(e.target.value)}
             />
-          
-    
+
             <lable>Ckeck-Out</lable>
             <input
               className="form-control mb-3"
@@ -131,7 +128,6 @@ function Booking() {
               value={checkOut}
               onChange={(e) => setCheckOut(e.target.value)}
             />
-        
 
             <lable>Guest</lable>
             <input
@@ -155,7 +151,7 @@ function Booking() {
               className="p-1 w-50"
               value={paymentMethod}
               onChange={(e) => setPaymentMethod(e.target.value)}
-              >
+            >
               <option>UPI</option>
               <option>Card</option>
               <option>Net Banking</option>
